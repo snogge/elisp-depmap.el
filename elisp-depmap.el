@@ -86,9 +86,9 @@ If SHUFFLE gives a random seed (default 0) to shuffle subgraph cluster layouts."
       (with-current-buffer (find-file-noselect elisp-depmap-exec-file)
         (erase-buffer)
         (insert "digraph G {\n")
-        (insert (format "%sgraph %s;\n" ind-now decor-graph))
-        (if decor-node (insert (format "%snode %s;\n" ind-now decor-node)))
-        (if decor-edge (insert (format "%sedge %s;\n" ind-now decor-edge)))
+        (insert ind-now "graph " decor-graph ";\n")
+        (if decor-node (insert ind-now "node " decor-node ";\n"))
+        (if decor-edge (insert ind-now "edge " decor-edge ";\n"))
         ;; --{external inserts}--
         (funcall fn-digraph hashtable filemap vr-funcmap vr-indwidth)
         (funcall fn-dicross hashtable filemap vr-indwidth)
@@ -152,4 +152,3 @@ If SHUFFLE gives a random seed (default 0) to shuffle subgraph cluster layouts."
 
 (provide 'elisp-depmap)
 ;;; elisp-depmap.el ends here
-

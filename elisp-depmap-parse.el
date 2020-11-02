@@ -31,6 +31,7 @@
 (require 'paren)
 (require 'dash)
 
+;;(cl-defun . tab) (cl-defsubst . component) (cl-defmacro . trapezium)
 (defcustom elisp-depmap-parse-function-shapes
   '((setq . underline) (setq-local . underline)
 	(defvar . underline) (defvar-local . underline)
@@ -164,7 +165,6 @@ Deterministic rotate and cut."
            (cutpack (append (cl-subseq revpack hlf-ind)
                             (cl-subseq revpack 0 hlf-ind))))
       cutpack)))
-
 
 (defun elisp-depmap-parse--generatemap (&optional seed)
   "Generate a map of toplevel function and variable definitions in a project.
