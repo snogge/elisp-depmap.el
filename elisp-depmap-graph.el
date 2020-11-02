@@ -68,7 +68,7 @@
   :group 'elisp-depmap)
 
 (defcustom elisp-depmap-graph-subclustergroups
-  '(:variables (setq setq-local defvar defvar-local defcustom) :functions (defun defsubst defmacro))
+  '(:variables (setq setq-local defvar defvar-local defcustom) :functions (defun defsubst defmacro interactive))
   "Define subcluster groups and the which symbols should be assigned to them.
 By default we only have variables and functions, though any number of groups can be defined.  It is not necessary to use all symbols from the `elisp-depmap-parse-function-shapes' variable."
   :type 'plist
@@ -139,7 +139,7 @@ If INDENT is nil, all properties are inlined into square brackets, otherwise eac
              (let ((oname (funcall fn-newnames funcname vfile symbl))
                    (vbegs (plist-get info :line-beg))
                    (vends (plist-get info :line-end))
-                   (vtype (plist-get info :type)))
+                   (vtype (if (plist-get info :interactive) "interactive" (plist-get info :type))))
                (if (member vtype accepted-stypes)
                    (let ((numlines (if vends (- vends vbegs) 1)))
                      (insert ind-nex

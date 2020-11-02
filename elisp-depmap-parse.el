@@ -34,6 +34,7 @@
 (defcustom elisp-depmap-parse-function-shapes
   '((setq . underline) (setq-local . underline)
 	(defvar . underline) (defvar-local . underline)
+    (interactive . folder)
 	(defcustom . plain) (defun . tab) (defsubst . component) (defmacro . trapezium) (defgeneric . trapezium) (defmethod . trapezium))
   "Define variables to look, and the graphviz shapes they should take.
 More info at the https://graphviz.org/doc/info/attrs.html website."
@@ -84,6 +85,16 @@ More info at the https://graphviz.org/doc/info/attrs.html website."
 ;;                      hashdefs)
 ;;           (error "Unable to find provides for file %s" file))))))
 
+(defun elisp-depmap-parse--interactive-p (sexp)
+  "SEXP."
+  (and (listp sexp)
+       (>= (length sexp) 4)
+       (destructuring-bind (type name arg . rest) sexp
+         (memq type '(defun cl-defun))
+         (when (stringp (car rest)) (pop rest))
+         (and (listp (car rest))
+              (eq 'interactive (caar rest))))))
+
 (defun elisp-depmap-parse--topdef (file hashdefs)
   "Parse one toplevel form from point of current buffer.
 Store it as belonging to FILE in HASHDEFS.  FILE shall already be
@@ -105,6 +116,7 @@ Only forms of the types listed in
                               :line-beg lnum-beg
                               :line-end nil
                               :sexp nil
+                              :interactive nil
                               :file file
                               :uses (mapcar (lambda (sym-pos)
                                               (symbol-name (car sym-pos)))
@@ -112,6 +124,7 @@ Only forms of the types listed in
                               :mentions (list vnam-nam)))
             (when (memq (car form) '(defun cl-defun))
               (setq props (plist-put props :sexp form))
+              (setq props (plist-put props :interactive (elisp-depmap-parse--interactive-p form)))
               (setq props (plist-put props :line-end lnum-end)))
             (puthash vnam-nam props hashdefs))
           :ignored ; read a form but ignored it.  Still return non-nil
