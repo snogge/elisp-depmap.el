@@ -60,7 +60,7 @@
 
 (defcustom elisp-depmap-graph-filecolorsymbols
   '((red . "ᚻ") (blue .  "ᛉ") (darkgreen . "ᛊ") (orange . "ᛋ") (purple . "ᛗ")
-    (gray . "ᛝ") (green . "ᛢ") (yellow . "ᛪ") (pink . "ᛯ") (brown . "ᛸ")
+    (gray . "ᛝ") (green . "ᛢ") (turquoise4 . "ᛪ") (pink . "ᛯ") (brown . "ᛸ")
     (navy . "ᛒ") (maroon . "ᚷ") (violet . "ᚫ") (brown . "ᚣ") (cornflowerblue . "ŧ")
     (darkslategray4 . "Ω")(firebrick . "Æ") (goldenrod4 . "þ"))
   "Alist of colors and symbols used to style and prefix files.  More colors can be found at the https://www.graphviz.org/doc/info/colors.html website."
