@@ -34,6 +34,8 @@
 (defcustom elisp-depmap-parse-function-shapes
   '((setq . underline) (setq-local . underline)
 	(defvar . underline) (defvar-local . underline)
+    (define-derived-mode . tab) (define-generic-mode . tab)
+    (define-minor-mode . tab) (define-global-minor-mode . tab)
 	(defcustom . plain) (defun . tab) (defsubst . component) (defmacro . trapezium) (defgeneric . trapezium) (defmethod . trapezium))
   "Define variables to look, and the graphviz shapes they should take.
 More info at the https://graphviz.org/doc/info/attrs.html website."

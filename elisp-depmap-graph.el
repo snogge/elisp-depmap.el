@@ -68,7 +68,7 @@
   :group 'elisp-depmap)
 
 (defcustom elisp-depmap-graph-subclustergroups
-  '(:variables (setq setq-local defvar defvar-local defcustom) :functions (defun defsubst defmacro))
+  '(:variables (setq setq-local defvar defvar-local defcustom) :functions (defun defsubst defmacro define-derived-mode define-generic-mode define-minor-mode define-global-minor-mode))
   "Define subcluster groups and the which symbols should be assigned to them.
 By default we only have variables and functions, though any number of groups can be defined.  It is not necessary to use all symbols from the `elisp-depmap-parse-function-shapes' variable."
   :type 'plist
