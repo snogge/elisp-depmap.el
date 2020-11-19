@@ -113,7 +113,10 @@ Only forms of the types listed in
             (when (memq (car form) '(defun cl-defun))
               (setq props (plist-put props :sexp form))
               (setq props (plist-put props :line-end lnum-end)))
-            (puthash vnam-nam props hashdefs))
+            (if (and (eq (car form) 'defvar)
+                     (= (length form) 2))
+                :ignored ; do not add forward declarations
+              (puthash vnam-nam props hashdefs)))
           :ignored ; read a form but ignored it.  Still return non-nil
           ))
     (end-of-file (ignore))))
