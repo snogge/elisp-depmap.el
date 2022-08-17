@@ -74,6 +74,11 @@ By default we only have variables and functions, though any number of groups can
   :type 'plist
   :group 'elisp-depmap)
 
+(defcustom elisp-depmap-edge-point-to-caller t
+  "Set the direction of digrapgh edges.
+Non-nil means the edge is directed from callee to caller, nil the caller to callee."
+  :type 'boolean
+  :group 'elisp-depmap)
 
 (defun elisp-depmap-graph--decorate (keyword &optional indent)
   "Generate format string for KEYWORD from `elisp-depmap-graph-decorate'.
@@ -113,7 +118,9 @@ If INDENT is nil, all properties are inlined into square brackets, otherwise eac
       functionname)))
 
 (defun elisp-depmap-graph--makesubsubgraph (hashtable funcmap entry subg ind)
-  "Make a sub subgraph for file ENTRY info using the SUBG keyword from `elisp-depmap-graph-subclustergroups' from HASHTABLE.  Use FUNCMAP for shapes, and use IND to set the indent number."
+  "Make a sub subgraph for file ENTRY info using the SUBG keyword
+from `elisp-depmap-graph-subclustergroups' from HASHTABLE.  Use
+FUNCMAP for shapes, and use IND to set the indent number."
   (let ((vfile (plist-get entry :file))
         ;;(color (plist-get entry :color))
         (clust (plist-get entry :clust))
@@ -150,6 +157,13 @@ If INDENT is nil, all properties are inlined into square brackets, otherwise eac
                               oname)))))))
        hashtable)
       (insert ind-now "}\n"))))
+
+(defsubst elisp-depmap-graph--make-edge (callee caller)
+  "Return an edge statement for CALLEE being referenced by CALLER."
+  (if elisp-depmap-edge-point-to-caller
+      (format "\"%s\" -> \"%s\";\n" callee caller)
+    (format "\"%s\" -> \"%s\";\n" caller callee)
+    ))
 
 (defun elisp-depmap-graph--makedigraphgroups (hashtable filemap funcmap ind)
   "Make digraph subgraphs for each file cluster, using files from HASHTABLE.
@@ -196,8 +210,7 @@ Decorate them using colors from FILEMAP and shapes from FUNCMAP.  Set indent by 
                          ;; Only use functions are from the same file
                          (if (string= vfile mento-file)
                              (insert
-                              ind-next (format
-                                        "\"%s\" -> \"%s\";\n"
+                              ind-next (elisp-depmap-graph--make-edge
                                         oname
                                         (funcall fn-newnames
                                                  mento vfile symbl))))))))))
@@ -226,8 +239,7 @@ Decorate them using colors from FILEMAP and shapes from FUNCMAP.  Set indent by 
                  ;; list them here.
                  (unless (string= vfile mento-file)
                    (insert indent
-                           (format
-                            "\"%s\" -> \"%s\";\n"
+                           (elisp-depmap-graph--make-edge
                             oname
                             (elisp-depmap-graph--newname mento
                                                          mento-file
