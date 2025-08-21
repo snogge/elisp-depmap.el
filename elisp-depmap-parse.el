@@ -49,8 +49,9 @@ More info at the https://graphviz.org/doc/info/attrs.html website."
 (defun elisp-depmap-parse--getsourcefiles (&optional directory)
   "Find all source files from DIRECTORY, otherwise defer to `default-directory'."
   (let ((dir (or directory default-directory)))
-    (--map (replace-regexp-in-string (format "^%s" dir) "" it)  ;; replace main directory
-           (directory-files-recursively dir "[^#].*\\.el$"))))
+    (cl-loop for el-file in (directory-files-recursively dir "[^#].*\\.el$")
+             unless (string-match "test-\\|-test.el$" (file-name-nondirectory el-file))
+             collect (file-relative-name el-file dir))))
 
 ;; ;; -- Not sure if this needs to be used. It could be useful for checking
 ;; ;;    import loops.
